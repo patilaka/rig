@@ -25,7 +25,6 @@
 </p>
 &nbsp;
 
-
 <div align="center">
 
 [📑 Docs](https://rig.rs/docs)
@@ -92,6 +91,7 @@ For a curated list of Rig projects, libraries, tools, articles, and production u
 
 Are you also using Rig? [Open an issue](https://www.github.com/0xPlaygrounds/rig/issues) to have your name added!
 
+
 ## Get Started
 Use the root `rig` facade when you want feature-gated access to companion crates,
 or use `rig-core` directly when you only need the core provider abstractions.
@@ -126,6 +126,7 @@ async fn main() -> Result<(), anyhow::Error> {
     Ok(())
 }
 ```
+
 Note using `#[tokio::main]` requires you enable tokio's `macros` and `rt-multi-thread` features
 or just `full` to enable all features (`cargo add tokio --features macros,rt-multi-thread`).
 
@@ -159,10 +160,12 @@ rig = { version = "0.36.0", features = ["lancedb", "fastembed"] }
 | SQLite | [`rig-sqlite`](https://github.com/0xPlaygrounds/rig/tree/main/crates/rig-sqlite) | `sqlite` | `rig::sqlite` |
 | SurrealDB | [`rig-surrealdb`](https://github.com/0xPlaygrounds/rig/tree/main/crates/rig-surrealdb) | `surrealdb` | `rig::surrealdb` |
 
+
 `rig::memory` is available without the `memory` feature; it contains the core
 conversation memory traits and in-memory backend re-exported from `rig-core`.
 Enabling `features = ["memory"]` adds reusable history-shaping policy types from
 the `rig-memory` companion crate to the same module.
+
 
 We also have some other associated crates that have additional functionality you may find helpful when using Rig:
 - `rig-onchain-kit` - the [Rig Onchain Kit.](https://github.com/0xPlaygrounds/rig-onchain-kit) Intended to make interactions between Solana/EVM and Rig much easier to implement.
